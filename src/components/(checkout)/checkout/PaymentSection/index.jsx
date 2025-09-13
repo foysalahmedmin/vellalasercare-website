@@ -1,22 +1,22 @@
 import { Button } from "@/components/ui/Button";
+import { errorMessage } from "@/helpers/error.js";
 import { cn } from "@/lib/utils";
-import { ArrowUpRight } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
-import {
-  SetCartPaymentMethod,
-  SetResetCart,
-} from "@/redux/slices/cartSlice.js";
-import { useMutation, useQuery } from "@tanstack/react-query";
 import {
   AddCustomerOrder,
   AddGuestOrder,
   fetchFilteredShipping,
 } from "@/pages/(common)/ShopPage/shopApis.js";
-import { useState } from "react";
-import { toast } from "react-toastify";
-import { errorMessage } from "@/helpers/error.js";
+import {
+  SetCartPaymentMethod,
+  SetResetCart,
+} from "@/redux/slices/cartSlice.js";
 import useUser from "@/redux/slices/user-slice/useUser.js";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { ArrowUpRight } from "lucide-react";
+import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { Link, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 const PaymentSection = ({ className }) => {
   const navigate = useNavigate();
